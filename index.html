@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nia's Photo Booth</title>
+<meta name="description" content="A free photo booth in your browser. 120+ frames and backgrounds, stickers, and your own themes. Your photos never leave your device.">
+<meta property="og:title" content="Nia's Photo Booth">
+<meta property="og:description" content="120+ frames and backgrounds. Open it, pose, save.">
+<meta property="og:image" content="docs/cover.jpg">
+<meta name="theme-color" content="#a30f2d">
+<link rel="icon" href="docs/icon.png">
+<link rel="apple-touch-icon" href="docs/icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="booth" aria-label="Photo booth">
+    <header><h1>Nia's Photo Booth</h1><div class="saves"><button id="share" class="pill" hidden>Share</button><button id="save" class="pill gold">Save photo</button></div></header>
+    <div class="stage" id="stage">
+      <canvas id="view" aria-label="Your photo. Tap a window to pick it."></canvas>
+      <div id="count" aria-live="assertive"></div>
+      <div id="flash"></div>
+      <div id="start">
+        <p id="startmsg">Pick a frame, then smile.</p>
+        <button id="camon" class="pill gold big">Turn on camera</button>
+        <button id="usephotos" class="pill">Use photos I already have</button>
+      </div>
+    </div>
+    <p id="hint" aria-live="polite"></p>
+    <div class="controls">
+      <button id="timer" class="round" aria-label="Countdown"><b>3s</b><span>timer</span></button>
+      <button id="mode" class="round" aria-label="Take all photos in a row"><b>All</b><span>in a row</span></button>
+      <button id="shoot" aria-label="Take photo"><i></i></button>
+      <button id="upload" class="round" aria-label="Add photos from this device"><b>+</b><span>my pics</span></button>
+      <button id="flip" class="round" aria-label="Switch camera"><b>&#8646;&#xFE0E;</b><span>flip</span></button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Styles">
+    <nav role="tablist" id="tabs">
+      <button role="tab" data-t="frames" aria-selected="true">Frames</button>
+      <button role="tab" data-t="scenes" aria-selected="false">Backgrounds</button>
+      <button role="tab" data-t="stickers" aria-selected="false">Stickers</button>
+      <button role="tab" data-t="looks" aria-selected="false">Filters</button>
+      <button role="tab" data-t="words" aria-selected="false">Words</button>
+    </nav>
+    <div class="body" id="p-frames">
+      <div class="row"><button id="addtheme" class="btn main">+ Add my own theme</button><button id="surprise" class="btn">Surprise me</button></div>
+      <div class="chips" id="fchips"></div><div class="grid frames" id="fgrid"></div>
+    </div>
+    <div class="body" id="p-scenes" hidden>
+      <p class="note">Pose first or pick first, both work. The booth cuts you out and puts you in the scene. Good light and a plain wall behind you give the cleanest cut.</p>
+      <div class="row"><button id="nobg" class="btn main">My real room</button><button id="ownbg" class="btn">+ My own picture</button></div>
+      <div class="row"><label class="seg"><input type="radio" name="scope" value="all" checked><span>Every photo</span></label><label class="seg"><input type="radio" name="scope" value="one"><span>Only the picked photo</span></label></div>
+      <label class="slide">Your size in the scene <input type="range" id="zoom" min="40" max="140" value="100"></label>
+      <div class="chips" id="schips"></div><div class="grid scenes" id="sgrid"></div>
+    </div>
+    <div class="body" id="p-stickers" hidden>
+      <div class="row"><button id="deco" class="btn main">Decorate for me</button><button id="ownstick" class="btn">+ My own sticker</button><button id="clearst" class="btn">Clear all</button></div>
+      <p class="note">Tap one to add it. Drag to move, pull the pink dot to resize and turn.</p>
+      <div class="chips" id="kchips"></div><div class="grid stickers" id="kgrid"></div>
+    </div>
+    <div class="body" id="p-looks" hidden><div class="grid looks" id="lgrid"></div></div>
+    <div class="body" id="p-words" hidden>
+      <div id="framewords"><label>Big words on this frame<input id="ttl" maxlength="60" autocomplete="off"></label><label>Small words<input id="sub" maxlength="70" autocomplete="off"></label></div>
+      <hr>
+      <label>Add your own words anywhere<input id="free" maxlength="40" placeholder="best day ever" autocomplete="off"></label>
+      <div class="fonts" id="fonts"></div><div class="cols" id="cols"></div>
+      <button id="addtext" class="btn main">Add words</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="cutter" aria-labelledby="cutttl">
+  <form method="dialog"><h2 id="cutttl">Cut the photo windows</h2>
+  <p>Pink areas are where your camera will show. Tap a blank window to add it, or drag a box over any spot. Tap a pink area to remove it.</p>
+  <div class="cutwrap"><canvas id="cutc"></canvas></div>
+  <div class="row"><label class="grow">Name <input id="cutname" maxlength="30" value="My theme" autocomplete="off"></label><button value="cancel" class="btn">Cancel</button><button id="cutsave" value="save" class="btn main">Save theme</button></div></form>
+</dialog>
+<input type="file" id="fpics" accept="image/*" multiple hidden><input type="file" id="ftheme" accept="image/*" hidden><input type="file" id="fbg" accept="image/*" hidden><input type="file" id="fstick" accept="image/*" multiple hidden>
+
+<script src="js/thumbs.js"></script>
+<script src="js/art.js"></script>
+<script src="js/stickers.js"></script>
+<script src="js/frames.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="js/cutout.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
